@@ -50,21 +50,24 @@ class LocalDomainService
 
     private function checkDomainList(string $mail, ListType $listType): bool
     {
-        $domains = $this->getDomains(Arr::get($this->config, "{$listType->value}.storage_path"));
+        $domains = $this->getDomains(
+            Arr::get($this->config, "{$listType->value}.storage_path"),
+            Arr::get($this->config, "{$listType->value}.disk"),
+        );
 
         return $this->contains($mail, $domains);
     }
 
-    private function getDomains(string $filePath): array
+    private function getDomains(string $filePath, ?string $disk): array
     {
         if (empty($filePath)) {
             return [];
         }
 
-        // Cache the domain lists as they don't change frequently
-        return $this->cacheService->remember(
+        // An unreadable list stays null, which the cache treats as a miss, so it is read again on the next check
+        return (array) $this->cacheService->remember(
             "domains:{$filePath}",
-            fn() => (array) (Storage::json($filePath) ?? []),
+            fn() => Storage::disk($disk)->json($filePath),
         );
     }
 

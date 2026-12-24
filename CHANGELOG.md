@@ -2,6 +2,14 @@
 
 All notable changes to `kolaybi/mail-checker` will be documented in this file.
 
+## [v2.3.0](https://github.com/kolaybi/mail-checker/compare/v2.2.0...v2.3.0) (2026-12-24)
+
+### Added
+- `MAIL_CHECKER_DISPOSABLE_DISK` — filesystem disk of the disposable domain list, so several servers can share it
+
+### Fixed
+- A domain list that cannot be read is no longer cached as an empty list
+
 ## [v2.2.0](https://github.com/kolaybi/mail-checker/compare/v2.1.1...v2.2.0) (2026-08-05)
 
 ### Added

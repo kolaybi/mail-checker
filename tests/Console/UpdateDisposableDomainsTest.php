@@ -25,6 +25,20 @@ it('fetches and saves disposable domains', function () {
         ->toContain('tempmail.com');
 });
 
+it('saves disposable domains to the configured disk', function () {
+    Storage::fake('shared');
+    config()->set('kolaybi.mail-checker.local.disposable.disk', 'shared');
+    Http::fake([
+        '*' => Http::response(['tempmail.com']),
+    ]);
+
+    $this->artisan('mail-checker:update-disposable-domains')
+        ->assertSuccessful();
+
+    Storage::disk('shared')->assertExists('data/domains/disposable_domains.json');
+    Storage::disk('local')->assertMissing('data/domains/disposable_domains.json');
+});
+
 it('fails when remote returns empty', function () {
     Http::fake([
         '*' => Http::response([]),
@@ -39,7 +53,7 @@ it('fails when save returns false', function () {
         '*' => Http::response(['tempmail.com', 'disposable.org']),
     ]);
 
-    Storage::shouldReceive('put')->andReturn(false);
+    Storage::shouldReceive('disk->put')->andReturn(false);
 
     $this->artisan('mail-checker:update-disposable-domains')
         ->assertFailed()

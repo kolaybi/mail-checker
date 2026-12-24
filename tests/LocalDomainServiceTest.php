@@ -49,6 +49,33 @@ describe('disposable', function () {
     });
 });
 
+describe('disposable list storage', function () {
+    it('reads the list from the configured disk', function () {
+        Storage::fake('shared')->put('data/domains/disposable_domains.json', json_encode(['only-shared.com']));
+        config()->set('kolaybi.mail-checker.local.disposable.disk', 'shared');
+
+        $service = new LocalDomainService();
+        $service->clearCache();
+
+        expect($service->isDisposable('user@only-shared.com'))->toBeTrue();
+
+        $service->clearCache();
+    });
+
+    it('reads the list again after it could not be read', function () {
+        $disk = Storage::fake('local');
+        $this->service->clearCache();
+
+        expect($this->service->isDisposable('user@late.com'))->toBeFalse();
+
+        $disk->put('data/domains/disposable_domains.json', json_encode(['late.com']));
+
+        expect($this->service->isDisposable('user@late.com'))->toBeTrue();
+
+        $this->service->clearCache();
+    });
+});
+
 describe('edge cases', function () {
     it('handles emails without domain gracefully', function () {
         expect($this->service->isWhitelisted('nodomain'))->toBeFalse();

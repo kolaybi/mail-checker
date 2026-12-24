@@ -80,7 +80,7 @@ class UpdateDisposableDomains extends Command
 
         sort($data);
 
-        return Storage::put(
+        return Storage::disk(Arr::get($this->config, 'disk'))->put(
             $storagePath,
             json_encode(array_values($data), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES),
         );

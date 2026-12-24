@@ -26,6 +26,7 @@ return [
             'storage_path' => env('MAIL_CHECKER_BLACKLIST_STORAGE_PATH', 'data/domains/blacklisted_domains.json'),
         ],
         'disposable' => [
+            'disk'         => env('MAIL_CHECKER_DISPOSABLE_DISK'), // null uses the default disk
             'storage_path' => env('MAIL_CHECKER_DISPOSABLE_STORAGE_PATH', 'data/domains/disposable_domains.json'),
             'url'          => env('MAIL_CHECKER_DISPOSABLE_URL', 'https://raw.githubusercontent.com/andreis/disposable-email-domains/master/domains.json'),
         ],
