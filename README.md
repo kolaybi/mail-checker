@@ -46,6 +46,8 @@ Configure the following environment variables in your `.env` file:
 MAIL_CHECKER_WHITELIST_STORAGE_PATH=data/domains/whitelisted_domains.json
 MAIL_CHECKER_BLACKLIST_STORAGE_PATH=data/domains/blacklisted_domains.json
 MAIL_CHECKER_DISPOSABLE_STORAGE_PATH=data/domains/disposable_domains.json
+# Set to a shared disk (e.g. s3) when the update command and the web app run on different servers or users
+MAIL_CHECKER_DISPOSABLE_DISK=
 MAIL_CHECKER_DISPOSABLE_URL=https://rawgit.com/andreis/disposable-email-domains/master/domains.json
 
 # Cache configuration
